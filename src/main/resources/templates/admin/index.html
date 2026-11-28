@@ -9,7 +9,7 @@
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./css/admin.css">
+    <link rel="stylesheet" th:href="@{./css/admin.css}">
 </head>
 
 <body class="admin-body" data-admin-page="dashboard">
@@ -17,78 +17,7 @@
     <div class="admin-app">
 
         <!-- ADMIN SIDEBAR -->
-        <aside id="admin-sidebar" class="admin-sidebar">
-
-            <div>
-                <!-- Brand -->
-                <a class="admin-brand" href="index.html">
-                    <span class="admin-brand-mark">✦</span>
-                    Luxe
-                    <span class="admin-brand-muted">/ admin</span>
-                </a>
-
-                <!-- Navigation -->
-                <nav class="admin-nav">
-
-                    <p class="admin-nav-label">Workspace</p>
-
-                    <a href="index.html" data-page="dashboard">
-                        <i class="bi bi-grid-1x2-fill"></i>
-                        Dashboard
-                    </a>
-
-                    <a href="products.html" data-page="products">
-                        <i class="bi bi-box-seam"></i>
-                        Products
-                    </a>
-
-                    <a href="orders.html" data-page="orders">
-                        <i class="bi bi-receipt"></i>
-                        Orders
-                    </a>
-
-                    <a href="customers.html" data-page="customers">
-                        <i class="bi bi-people"></i>
-                        Customers
-                    </a>
-
-                    <a href="categories.html" data-page="categories">
-                        <i class="bi bi-collection"></i>
-                        Categories
-                    </a>
-
-                    <p class="admin-nav-label mt-4">System</p>
-
-                    <a href="settings.html" data-page="settings">
-                        <i class="bi bi-sliders"></i>
-                        Settings
-                    </a>
-
-                    <a href="index.html">
-                        <i class="bi bi-grid-1x2"></i>
-                        Dashboard
-                    </a>
-
-                </nav>
-            </div>
-
-            <!-- SIDEBAR FOOTER -->
-            <div class="admin-sidebar-foot">
-
-                <div class="admin-user">
-
-                    <span class="admin-avatar">AR</span>
-
-                    <div>
-                        <strong>Alex Rivera</strong>
-                        <small>Store manager</small>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </aside>
+        <div th:replace="fragments/sidebar::adminSidebar"></div>
 
 
         <!-- ADMIN MAIN -->
@@ -117,7 +46,7 @@
                 <div class="admin-top-actions">
 
                     <a class="icon-btn"
-                       href="index.html"
+                       th:href="@{/admin}"
                        title="Admin dashboard">
 
                         <i class="bi bi-grid-1x2"></i>
@@ -375,22 +304,14 @@
 
 
             <!-- FOOTER -->
-            <div id="admin-footer" class="admin-content pt-0">
-
-                <footer class="admin-footer">
-                    Luxe Shop admin ·
-                    <a href="index.html" class="text-decoration-none">
-                        Back to dashboard
-                    </a>
-                </footer>
-
-            </div>
+             <!-- th:replace="folder/file::fragmentName" -->
+            <div th:replace="fragments/admin-footer::adminFooter"></div>
 
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./js/admin.js"></script>
+    <script th:src="@{./js/admin.js}"></script>
 
 </body>
 </html>
