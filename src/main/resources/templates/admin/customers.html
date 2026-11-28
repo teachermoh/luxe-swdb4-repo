@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customers — Luxe Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body class="admin-body" data-admin-page="customers">
+    <div class="admin-app">
+        <!-- ADMIN SIDEBAR -->
+        <aside id="admin-sidebar" class="admin-sidebar">
+
+            <div>
+                <!-- Brand -->
+                <a class="admin-brand" href="index.html">
+                    <span class="admin-brand-mark">✦</span>
+                    Luxe
+                    <span class="admin-brand-muted">/ admin</span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="admin-nav">
+
+                    <p class="admin-nav-label">Workspace</p>
+
+                    <a href="index.html" data-page="dashboard">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="products.html" data-page="products">
+                        <i class="bi bi-box-seam"></i>
+                        Products
+                    </a>
+
+                    <a href="orders.html" data-page="orders">
+                        <i class="bi bi-receipt"></i>
+                        Orders
+                    </a>
+
+                    <a href="customers.html" data-page="customers">
+                        <i class="bi bi-people"></i>
+                        Customers
+                    </a>
+
+                    <a href="categories.html" data-page="categories">
+                        <i class="bi bi-collection"></i>
+                        Categories
+                    </a>
+
+                    <p class="admin-nav-label mt-4">System</p>
+
+                    <a href="settings.html" data-page="settings">
+                        <i class="bi bi-sliders"></i>
+                        Settings
+                    </a>
+
+                    <a href="index.html">
+                        <i class="bi bi-grid-1x2"></i>
+                        Dashboard
+                    </a>
+
+                </nav>
+            </div>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="admin-sidebar-foot">
+
+                <div class="admin-user">
+
+                    <span class="admin-avatar">AR</span>
+
+                    <div>
+                        <strong>Alex Rivera</strong>
+                        <small>Store manager</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ADMIN MAIN -->
+        <div class="admin-main">
+            <header id="admin-topbar" class="admin-topbar"></header>
+            <main id="admin-content" class="admin-content">
+                <div class="admin-container">
+                    <div>
+                        <div class="admin-eyebrow">Your community</div>
+                        <h2 class="admin-heading">Customers</h2>
+                        <p class="admin-subtitle">Understand who is making the edit part of their everyday.</p>
+                    </div>
+                    <div class="admin-grid admin-stat-grid">
+                        <div class="admin-card admin-stat-card"><span class="admin-eyebrow">Total customers</span>
+                            <div class="admin-stat-value">1,842</div><span class="admin-stat-change">↑ 12.1% this
+                                month</span>
+                        </div>
+                        <div class="admin-card admin-stat-card"><span class="admin-eyebrow">Returning rate</span>
+                            <div class="admin-stat-value">42.8%</div><span class="admin-stat-change">↑ 4.2% this
+                                month</span>
+                        </div>
+                        <div class="admin-card admin-stat-card"><span class="admin-eyebrow">Avg. order value</span>
+                            <div class="admin-stat-value">$84.20</div><span class="admin-stat-change">↑ 6.8% this
+                                month</span>
+                        </div>
+                        <div class="admin-card admin-stat-card"><span class="admin-eyebrow">VIP customers</span>
+                            <div class="admin-stat-value">18</div><span class="admin-stat-change">↑ 2 this month</span>
+                        </div>
+                    </div>
+                    <div class="toolbar">
+                        <div class="toolbar-left"><input id="customer-search" class="admin-search" type="search"
+                                placeholder="Search customers"></div>
+                    </div>
+                    <div class="admin-card">
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Customer</th>
+                                        <th>Orders</th>
+                                        <th>Lifetime value</th>
+                                        <th>Joined</th>
+                                        <th>Status</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customers-table-body">
+                                    <tr data-name="Maya Chen" data-email="maya@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">MC</span>
+                                                <div><strong>Maya Chen</strong><small>maya@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>8</td>
+                                        <td>$642.30</td>
+                                        <td>Mar 12, 2026</td>
+                                        <td><span class="status-pill active">VIP</span></td>
+                                        <td><a class="icon-btn" href="mailto:maya@example.com" title="Email customer"><i
+                                                    class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                    <tr data-name="Jon Bell" data-email="jon@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">JB</span>
+                                                <div><strong>Jon Bell</strong><small>jon@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>4</td>
+                                        <td>$284.00</td>
+                                        <td>Apr 09, 2026</td>
+                                        <td><span class="status-pill active">Active</span></td>
+                                        <td><a class="icon-btn" href="mailto:jon@example.com" title="Email customer"><i
+                                                    class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                    <tr data-name="Amina Ross" data-email="amina@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">AR</span>
+                                                <div><strong>Amina Ross</strong><small>amina@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>6</td>
+                                        <td>$411.52</td>
+                                        <td>May 20, 2026</td>
+                                        <td><span class="status-pill active">Active</span></td>
+                                        <td><a class="icon-btn" href="mailto:amina@example.com"
+                                                title="Email customer"><i class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                    <tr data-name="Theo Park" data-email="theo@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">TP</span>
+                                                <div><strong>Theo Park</strong><small>theo@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>2</td>
+                                        <td>$218.40</td>
+                                        <td>Jun 03, 2026</td>
+                                        <td><span class="status-pill draft">New</span></td>
+                                        <td><a class="icon-btn" href="mailto:theo@example.com" title="Email customer"><i
+                                                    class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                    <tr data-name="Nora Singh" data-email="nora@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">NS</span>
+                                                <div><strong>Nora Singh</strong><small>nora@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>3</td>
+                                        <td>$139.80</td>
+                                        <td>Aug 18, 2026</td>
+                                        <td><span class="status-pill active">Active</span></td>
+                                        <td><a class="icon-btn" href="mailto:nora@example.com" title="Email customer"><i
+                                                    class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                    <tr data-name="Leo Martin" data-email="leo@example.com">
+                                        <td>
+                                            <div class="table-product"><span class="admin-avatar">LM</span>
+                                                <div><strong>Leo Martin</strong><small>leo@example.com</small></div>
+                                            </div>
+                                        </td>
+                                        <td>1</td>
+                                        <td>$89.00</td>
+                                        <td>Oct 11, 2026</td>
+                                        <td><span class="status-pill draft">New</span></td>
+                                        <td><a class="icon-btn" href="mailto:leo@example.com" title="Email customer"><i
+                                                    class="bi bi-envelope"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+
+              <!-- FOOTER -->
+            <div id="admin-footer" class="admin-content pt-0">
+
+                <footer class="admin-footer">
+                    Luxe Shop admin ·
+                    <a href="index.html" class="text-decoration-none">
+                        Back to dashboard
+                    </a>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+
+</html>

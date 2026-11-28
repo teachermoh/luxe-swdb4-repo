@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings — Luxe Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/admin.css">
+</head>
+
+<body class="admin-body" data-admin-page="settings">
+    <div class="admin-app">
+        <!-- ADMIN SIDEBAR -->
+        <aside id="admin-sidebar" class="admin-sidebar">
+
+            <div>
+                <!-- Brand -->
+                <a class="admin-brand" href="index.html">
+                    <span class="admin-brand-mark">✦</span>
+                    Luxe
+                    <span class="admin-brand-muted">/ admin</span>
+                </a>
+
+                <!-- Navigation -->
+                <nav class="admin-nav">
+
+                    <p class="admin-nav-label">Workspace</p>
+
+                    <a href="index.html" data-page="dashboard">
+                        <i class="bi bi-grid-1x2-fill"></i>
+                        Dashboard
+                    </a>
+
+                    <a href="products.html" data-page="products">
+                        <i class="bi bi-box-seam"></i>
+                        Products
+                    </a>
+
+                    <a href="orders.html" data-page="orders">
+                        <i class="bi bi-receipt"></i>
+                        Orders
+                    </a>
+
+                    <a href="customers.html" data-page="customers">
+                        <i class="bi bi-people"></i>
+                        Customers
+                    </a>
+
+                    <a href="categories.html" data-page="categories">
+                        <i class="bi bi-collection"></i>
+                        Categories
+                    </a>
+
+                    <p class="admin-nav-label mt-4">System</p>
+
+                    <a href="settings.html" data-page="settings">
+                        <i class="bi bi-sliders"></i>
+                        Settings
+                    </a>
+
+                    <a href="index.html">
+                        <i class="bi bi-grid-1x2"></i>
+                        Dashboard
+                    </a>
+
+                </nav>
+            </div>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="admin-sidebar-foot">
+
+                <div class="admin-user">
+
+                    <span class="admin-avatar">AR</span>
+
+                    <div>
+                        <strong>Alex Rivera</strong>
+                        <small>Store manager</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ADMIN MAIN -->
+        <div class="admin-main">
+            <header id="admin-topbar" class="admin-topbar"></header>
+            <main id="admin-content" class="admin-content">
+                <div class="admin-container">
+                    <div>
+                        <div class="admin-eyebrow">Workspace controls</div>
+                        <h2 class="admin-heading">Settings</h2>
+                        <p class="admin-subtitle">Make the back office feel like yours.</p>
+                    </div>
+                    <div class="settings-grid mt-4">
+                        <div class="admin-card">
+                            <div class="admin-card-head">
+                                <h3 class="admin-card-title">Store profile</h3><span class="admin-eyebrow">Public
+                                    details</span>
+                            </div>
+                            <form id="settings-form" method="post">
+                                <div class="admin-form-grid">
+                                    <div><label class="admin-form-label" for="storeName">Store name</label><input
+                                            class="admin-form-control" id="storeName" name="storeName"
+                                            value="Luxe Shop"></div>
+                                    <div><label class="admin-form-label" for="supportEmail">Support email</label><input
+                                            class="admin-form-control" id="supportEmail" name="email" type="email"
+                                            value="hello@luxeshop.test"></div>
+                                    <div><label class="admin-form-label" for="currency">Currency</label><select
+                                            class="admin-form-control" id="currency" name="currency">
+                                            <option selected>USD — US Dollar</option>
+                                            <option>EUR — Euro</option>
+                                            <option>GBP — Pound Sterling</option>
+                                        </select></div>
+                                    <div><label class="admin-form-label" for="timezone">Timezone</label><select
+                                            class="admin-form-control" id="timezone" name="timezone">
+                                            <option selected>UTC−05:00 Eastern Time</option>
+                                            <option>UTC+00:00 London</option>
+                                            <option>UTC+06:30 Yangon</option>
+                                        </select></div>
+                                    <div class="full"><label class="admin-form-label" for="description">Store
+                                            description</label><textarea class="admin-form-control" id="description"
+                                            name="description"
+                                            rows="3">A considered edit of things that make everyday life feel a little more like yours.</textarea>
+                                    </div>
+                                </div><button class="admin-btn admin-btn-primary mt-4" type="submit">Save
+                                    changes</button>
+                            </form>
+                        </div>
+                        <div class="admin-card">
+                            <div class="admin-card-head">
+                                <h3 class="admin-card-title">Notifications</h3><span
+                                    class="admin-eyebrow">Preferences</span>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>New order alerts</strong><small>Receive an email for every new
+                                        order.</small></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox"
+                                        name="newOrderAlerts" checked></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>Low stock alerts</strong><small>Notify the team when stock falls below
+                                        10.</small></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox"
+                                        name="lowStockAlerts" checked></div>
+                            </div>
+                            <div class="setting-row">
+                                <div><strong>Weekly digest</strong><small>A Monday snapshot of store
+                                        performance.</small></div>
+                                <div class="form-check form-switch"><input class="form-check-input" type="checkbox"
+                                        name="weeklyDigest"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+
+              <!-- FOOTER -->
+            <div id="admin-footer" class="admin-content pt-0">
+
+                <footer class="admin-footer">
+                    Luxe Shop admin ·
+                    <a href="index.html" class="text-decoration-none">
+                        Back to dashboard
+                    </a>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/admin.js"></script>
+</body>
+
+</html>
