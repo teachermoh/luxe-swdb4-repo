@@ -8,10 +8,7 @@ public class AdminController {
     public String getIndex(){
         return "admin/index";//means index.html under admin folder
     }
-    @GetMapping ("/categories")
-    public String getCategories(){
-        return "admin/categories";
-    }
+   
     @GetMapping ("/customers")
     public String getCustomers(){
         return "admin/customers";

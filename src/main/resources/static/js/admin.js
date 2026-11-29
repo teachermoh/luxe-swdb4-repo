@@ -180,27 +180,51 @@ function initCustomers() {
   filterRows();
 }
 
+
 function initCategories() {
-  $('#category-add')?.addEventListener('click', () => {
-    const name = window.prompt('New category name');
+  const modalElement = $('#category-modal', document);
 
-    if (!name?.trim()) return;
+  modalElement.addEventListener('click', function (event) {
 
-    const card = document.createElement('article');
+    const option = event.target.closest('.icon-option');
 
-    card.className = 'category-card';
+    if (!option) return;
 
-    card.innerHTML = `<div class="category-card-icon"><i class="bi bi-grid"></i></div><h3>${name.trim()}</h3><p>Add the category description through your controller.</p><div class="category-card-footer"><span class="admin-eyebrow">0 products</span><button class="icon-btn" type="button"><i class="bi bi-pencil"></i></button></div>`;
+    // Get selected values
+    const icon = option.dataset.icon;
+    const name = option.dataset.name;
 
-    $('#category-grid')?.append(card);
+    // Update dropdown preview
+    $('#iconPreview', modalElement).className = `bi ${icon} me-2`;
+    $('#iconSelectedText', modalElement).textContent = name;
 
-    showToast('Category added to the current page. Persist it through your backend.');
+    // Fill text fields below dropdown
+    $('#category-name', modalElement).value = name;
+    $('#category-icon', modalElement).value = icon;
+
+    // Trigger input event for automatic slug generation
+    $('#category-name', modalElement).dispatchEvent(
+      new Event('input', { bubbles: true })
+    );
   });
 
-  $$('.category-edit').forEach((button) => button.addEventListener('click', () => {
-    showToast('Edit this category through your controller-backed form.');
-  }));
+  const nameInput = $('#category-name', modalElement);
+  const slugInput = $('#category-slug', modalElement);
+
+  // Automatically generate slug from category name
+  nameInput.addEventListener('input', function () {
+
+    slugInput.value = this.value
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  });
 }
+
+
+
 
 function initSettings() {
   $('#settings-form')?.addEventListener('submit', (event) => {
@@ -220,3 +244,27 @@ function initAdmin() {
 }
 
 document.addEventListener('DOMContentLoaded', initAdmin);
+
+// // ICON SET To show
+// document.querySelectorAll('.icon-option').forEach(option => {
+
+//   option.addEventListener('click', function () {
+
+//     const icon = this.dataset.icon;
+//     const name = this.dataset.name;
+
+//     // Save selected icon
+//     document.getElementById('categoryIcon').value = icon;
+
+//     // Update preview
+//     document.getElementById('iconPreview').className = `bi ${icon} me-2`;
+
+//     // Update selected text
+//     document.getElementById('iconSelectedText').textContent = name;
+
+//   });
+
+// });
+// show selected icon name in textbox 
+
+// SELECT CATEGORY FROM DROPDOWN
