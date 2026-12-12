@@ -1,0 +1,72 @@
+<aside th:fragment="adminSidebar" id="admin-sidebar" class="admin-sidebar">
+
+    <div>
+        <!-- Brand -->
+        <a class="admin-brand" th:href="@{/admin}">
+            <span class="admin-brand-mark">✦</span>
+            Luxe
+            <span class="admin-brand-muted">/ admin</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="admin-nav">
+
+            <p class="admin-nav-label">Workspace</p>
+
+            <a th:href="@{/admin}" data-page="dashboard">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a th:href="@{/products}" data-page="products">
+                <i class="bi bi-box-seam"></i>
+                Products
+            </a>
+
+            <a th:href="@{/orders}" data-page="orders">
+                <i class="bi bi-receipt"></i>
+                Orders
+            </a>
+
+            <a th:href="@{/customers}" data-page="customers">
+                <i class="bi bi-people"></i>
+                Customers
+            </a>
+
+            <a th:href="@{/categories}" data-page="categories">
+                <i class="bi bi-collection"></i>
+                Categories
+            </a>
+
+            <p class="admin-nav-label mt-4">System</p>
+
+            <a th:href="@{/settings}" data-page="settings">
+                <i class="bi bi-sliders"></i>
+                Settings
+            </a>
+
+            <a th:href="@{/admin}">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+        </nav>
+    </div>
+
+    <!-- SIDEBAR FOOTER -->
+    <div class="admin-sidebar-foot">
+
+        <div class="admin-user">
+
+            <span class="admin-avatar">AR</span>
+
+            <div>
+                <strong>Alex Rivera</strong>
+                <small>Store manager</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
