@@ -34,12 +34,11 @@
                         <div class="toolbar-left"><input id="product-search" class="admin-search" type="search"
                                 placeholder="Search name or SKU"><select id="product-category" class="admin-select">
                                 <option>All</option>
-                                <option>Cosmetics</option>
-                                <option>Stationery</option>
-                                <option>Clothing</option>
-                                <option>Electronics</option>
+                                <option th:each="category:${cList}" th:value="${category.id}"
+                                    th:text="${category.name}"></option>
                             </select></div>
-                        <div class="toolbar-right"><span class="admin-eyebrow">8 products</span></div>
+                        <div class="toolbar-right"><span class="admin-eyebrow" id="product-count"></span><span
+                                class="admin-eyebrow">products</span></div>
                     </div>
                     <div class="admin-card">
                         <div class="admin-table-wrap">
@@ -55,120 +54,22 @@
                                     </tr>
                                 </thead>
                                 <tbody id="products-table-body">
-                                    <tr data-name="Cloud Cream Cleanser" data-category="Cosmetics"
-                                        data-sku="LUX-COS-001">
+                                    <tr th:each="product:${pList}" th:data-name="${product.name}"
+                                        th:data-category="${product.category.name}" th:data-sku="${product.sku}">
                                         <td>
-                                            <div class="table-product"><img src="assets/cosmetics-cream.jpg"
-                                                    alt="Cloud Cream Cleanser">
-                                                <div><strong>Cloud Cream Cleanser</strong><small>LUX-COS-001</small>
+                                            <div class="table-product"><img
+                                                    th:src="@{/uploads/products/{id}/{image}(id=${product.id},image=${product.image})}"
+                                                    th:alt="${product.name}">
+                                                <div><strong th:text="${product.name}"></strong><small
+                                                        th:text="${product.sku}"></small>
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>Cosmetics</td>
-                                        <td>$28.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill active" data-stock="42">42 in stock</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Soft Focus Palette" data-category="Cosmetics" data-sku="LUX-COS-002">
-                                        <td>
-                                            <div class="table-product"><img src="assets/cosmetics-palette.jpg"
-                                                    alt="Soft Focus Palette">
-                                                <div><strong>Soft Focus Palette</strong><small>LUX-COS-002</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Cosmetics</td>
-                                        <td>$36.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill pending" data-stock="8">8 left</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Green Ritual Set" data-category="Cosmetics" data-sku="LUX-COS-003">
-                                        <td>
-                                            <div class="table-product"><img src="assets/cosmetics-green.jpg"
-                                                    alt="Green Ritual Set">
-                                                <div><strong>Green Ritual Set</strong><small>LUX-COS-003</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Cosmetics</td>
-                                        <td>$42.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill active" data-stock="24">24 in stock</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="The Everyday Journal" data-category="Stationery"
-                                        data-sku="LUX-STA-001">
-                                        <td>
-                                            <div class="table-product"><img src="assets/stationery-journal.jpg"
-                                                    alt="The Everyday Journal">
-                                                <div><strong>The Everyday Journal</strong><small>LUX-STA-001</small>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td>Stationery</td>
-                                        <td>$18.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill active" data-stock="64">64 in stock</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Fine Line Pen Set" data-category="Stationery" data-sku="LUX-STA-002">
-                                        <td>
-                                            <div class="table-product"><img src="assets/stationery-pen.jpg"
-                                                    alt="Fine Line Pen Set">
-                                                <div><strong>Fine Line Pen Set</strong><small>LUX-STA-002</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Stationery</td>
-                                        <td>$14.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill pending" data-stock="5">5 left</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Everyday Knit Crew" data-category="Clothing" data-sku="LUX-CLO-001">
-                                        <td>
-                                            <div class="table-product"><img src="assets/clothing-rack.jpg"
-                                                    alt="Everyday Knit Crew">
-                                                <div><strong>Everyday Knit Crew</strong><small>LUX-CLO-001</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Clothing</td>
-                                        <td>$56.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill active" data-stock="16">16 in stock</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Studio Headphones" data-category="Electronics"
-                                        data-sku="LUX-ELE-001">
-                                        <td>
-                                            <div class="table-product"><img src="assets/electronics-headphones.jpg"
-                                                    alt="Studio Headphones">
-                                                <div><strong>Studio Headphones</strong><small>LUX-ELE-001</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Electronics</td>
-                                        <td>$89.00</td>
-                                        <td><span class="status-pill draft">Draft</span></td>
-                                        <td><span class="status-pill low" data-stock="0">Out</span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
-                                    </tr>
-                                    <tr data-name="Desk Notes Set" data-category="Stationery" data-sku="LUX-STA-003">
-                                        <td>
-                                            <div class="table-product"><img src="assets/stationery-notes.jpg"
-                                                    alt="Desk Notes Set">
-                                                <div><strong>Desk Notes Set</strong><small>LUX-STA-003</small></div>
-                                            </div>
-                                        </td>
-                                        <td>Stationery</td>
-                                        <td>$12.00</td>
-                                        <td><span class="status-pill active">Active</span></td>
-                                        <td><span class="status-pill active" data-stock="31">31 in stock</span></td>
+                                        <td th:text="${product.category.name}"></td>
+                                        <td th:text="${product.price}+' MMK'"></td>
+                                        <td><span class="status-pill active" th:text="${product.status}"></span></td>
+                                        <td><span class="status-pill active" th:data-stock="${product.currentStock}"
+                                                th:text="${product.currentStock}+ ' in stock'"></span></td>
                                         <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
                                                     class="bi bi-pencil"></i></button></td>
                                     </tr>
@@ -184,27 +85,38 @@
                                 <h2 class="modal-title">Add a new product</h2><button class="btn-close"
                                     data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
-                            <form id="product-form">
+                            <form th:action="@{/product/save}" id="product-form" method="post"
+                                enctype="multipart/form-data">
                                 <div class="modal-body">
                                     <div class="admin-form-grid">
                                         <div><label class="admin-form-label">Product name</label><input
                                                 class="admin-form-control" name="name" required></div>
                                         <div><label class="admin-form-label">Category</label><select
                                                 class="admin-form-control" name="category">
-                                                <option>Cosmetics</option>
-                                                <option>Stationery</option>
-                                                <option>Clothing</option>
-                                                <option>Electronics</option>
+                                                <option th:each="category:${cList}" th:text="${category.name}"
+                                                    th:value="${category.id}"></option>
                                             </select></div>
                                         <div><label class="admin-form-label">Price</label><input
-                                                class="admin-form-control" name="price" type="number" min="0"
-                                                step="0.01" required></div>
+                                                class="admin-form-control" name="price" type="number" min="0" step="0.1"
+                                                required></div>
                                         <div><label class="admin-form-label">Opening stock</label><input
-                                                class="admin-form-control" name="stock" type="number" min="0" required>
+                                                class="admin-form-control" name="openingStock" id="openingStock"
+                                                type="number" min="0" required>
+                                        </div>
+                                        <input type="hidden" name="currentStock" id="currentStock">
+                                        <div class="full"><label class="admin-form-label">Status</label><select
+                                                class="admin-form-control" name="status">
+                                                <option>Active</option>
+                                                <option>Inactive</option>
+                                                <option>Draft</option>
+                                            </select></div>
+                                        <div class="full"><label class="admin-form-label">Description</label><input
+                                                class="admin-form-control" name="description">
                                         </div>
                                         <div class="full"><label class="admin-form-label">Image path</label><input
-                                                class="admin-form-control" name="image"
-                                                value="assets/cosmetics-cream.jpg"></div>
+                                                class="admin-form-control" name="imageFile" type="file"
+                                                accept="image/*">
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer"><button type="button" class="admin-btn admin-btn-light"

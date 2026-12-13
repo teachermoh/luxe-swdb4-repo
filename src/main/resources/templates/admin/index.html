@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 
@@ -28,9 +27,7 @@
 
                 <div class="d-flex align-items-center gap-3">
 
-                    <button class="admin-menu-button"
-                            id="admin-menu-toggle"
-                            aria-label="Open admin menu">
+                    <button class="admin-menu-button" id="admin-menu-toggle" aria-label="Open admin menu">
 
                         <i class="bi bi-list"></i>
 
@@ -45,27 +42,60 @@
 
                 <div class="admin-top-actions">
 
-                    <a class="icon-btn"
-                       th:href="@{/admin}"
-                       title="Admin dashboard">
+                    <a class="icon-btn" th:href="@{/admin}" title="Admin dashboard">
 
                         <i class="bi bi-grid-1x2"></i>
 
                     </a>
 
-                    <button class="admin-btn admin-btn-primary"
-                            id="quick-add-button">
+                    <button class="admin-btn admin-btn-primary" id="quick-add-button" 
+                    data-bs-toggle="modal"
+                    data-bs-target="#product-modal">
 
                         <i class="bi bi-plus-lg"></i>
                         <span>Quick add</span>
 
                     </button>
 
+
                 </div>
 
             </header>
-
-
+            <!-- MODAL DIALOG Box -->
+            <div class="modal fade admin-modal" id="product-modal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2 class="modal-title">Add a new product</h2><button class="btn-close"
+                                data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form id="product-form">
+                            <div class="modal-body">
+                                <div class="admin-form-grid">
+                                    <div><label class="admin-form-label">Product name</label><input
+                                            class="admin-form-control" name="name" required></div>
+                                    <div><label class="admin-form-label">Category</label><select
+                                            class="admin-form-control" name="category">
+                                            <option th:each="category:${cList}" th:text="${category.name}"></option>
+                                        </select></div>
+                                    <div><label class="admin-form-label">Price</label><input class="admin-form-control"
+                                            name="price" type="number" min="0" step="0.01" required></div>
+                                    <div><label class="admin-form-label">Opening stock</label><input
+                                            class="admin-form-control" name="stock" type="number" min="0" required>
+                                    </div>
+                                    <div class="full"><label class="admin-form-label">Image path</label><input
+                                            class="admin-form-control" name="image" value="assets/cosmetics-cream.jpg">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer"><button type="button" class="admin-btn admin-btn-light"
+                                    data-bs-dismiss="modal">Cancel</button><button class="admin-btn admin-btn-primary"
+                                    type="submit">Create product row</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
             <!-- MAIN CONTENT -->
             <main id="admin-content" class="admin-content">
 
@@ -304,7 +334,7 @@
 
 
             <!-- FOOTER -->
-             <!-- th:replace="folder/file::fragmentName" -->
+            <!-- th:replace="folder/file::fragmentName" -->
             <div th:replace="fragments/admin-footer::adminFooter"></div>
 
         </div>
@@ -314,4 +344,5 @@
     <script th:src="@{./js/admin.js}"></script>
 
 </body>
+
 </html>
