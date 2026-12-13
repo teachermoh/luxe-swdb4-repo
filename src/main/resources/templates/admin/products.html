@@ -50,12 +50,12 @@
                                         <th>Price</th>
                                         <th>Status</th>
                                         <th>Inventory</th>
-                                        <th></th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody id="products-table-body">
                                     <tr th:each="product:${pList}" th:data-name="${product.name}"
-                                        th:data-category="${product.category.name}" th:data-sku="${product.sku}">
+                                        th:data-category="${product.category.id}" th:data-sku="${product.sku}">
                                         <td>
                                             <div class="table-product"><img
                                                     th:src="@{/uploads/products/{id}/{image}(id=${product.id},image=${product.image})}"
@@ -68,10 +68,31 @@
                                         <td th:text="${product.category.name}"></td>
                                         <td th:text="${product.price}+' MMK'"></td>
                                         <td><span class="status-pill active" th:text="${product.status}"></span></td>
-                                        <td><span class="status-pill active" th:data-stock="${product.currentStock}"
-                                                th:text="${product.currentStock}+ ' in stock'"></span></td>
-                                        <td><button class="icon-btn product-edit" type="button" title="Edit product"><i
-                                                    class="bi bi-pencil"></i></button></td>
+                                        <td><span class="status-pill"
+                                                th:classappend="${product.currentStock==0}? 'low': (${product.currentStock<10}?'pending':'active')"
+                                                th:data-stock="${product.currentStock}" th:text="${product.currentStock==0}? 'OUT':
+                                                (${product.currentStock<10}? ${product.currentStock} +' LEFT' : 
+                                                ${product.currentStock}+' IN STOCK') "></span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex gap-2">
+                                                <!-- Edit -->
+                                                <button class="icon-btn product-edit" type="button" title="Edit product"
+                                                    th:data-id="${product.id}" th:data-name="${product.name}"
+                                                    th:data-category="${product.category.id}"
+                                                    th:data-price="${product.price}"
+                                                    th:data-opening-stock="${product.openingStock}"
+                                                    th:data-current-stock="${product.currentStock}"
+                                                    th:data-status="${product.status}"
+                                                    th:data-description="${product.description}"
+                                                    th:data-image="${product.image}"><i
+                                                        class="bi bi-pencil"></i></button>
+                                                <!-- Delete -->
+                                                <a th:href="@{/product/delete/{id}(id=${product.id})}" class="icon-btn">
+                                                    <i class="bi bi-trash-fill"></i>
+                                                </a>
+                                            </div>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -82,13 +103,14 @@
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content">
                             <div class="modal-header">
-                                <h2 class="modal-title">Add a new product</h2><button class="btn-close"
-                                    data-bs-dismiss="modal" aria-label="Close"></button>
+                                <h2 class="modal-title" id="product-modal-title">Add a new product</h2><button
+                                    class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                             </div>
                             <form th:action="@{/product/save}" id="product-form" method="post"
                                 enctype="multipart/form-data">
                                 <div class="modal-body">
                                     <div class="admin-form-grid">
+                                        <input type="hidden" name="id">
                                         <div><label class="admin-form-label">Product name</label><input
                                                 class="admin-form-control" name="name" required></div>
                                         <div><label class="admin-form-label">Category</label><select
@@ -116,12 +138,23 @@
                                         <div class="full"><label class="admin-form-label">Image path</label><input
                                                 class="admin-form-control" name="imageFile" type="file"
                                                 accept="image/*">
+                                            <!-- Existing image preview -->
+                                            <div id="current-image-container" style="display:none; margin-top:12px;">
+
+                                                <img id="current-product-image" src="" alt="Current product image"
+                                                    style="width:90px; height:90px; object-fit:cover; border-radius:8px;">
+
+                                                <div>
+                                                    <small id="current-image-name"></small>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="modal-footer"><button type="button" class="admin-btn admin-btn-light"
                                         data-bs-dismiss="modal">Cancel</button><button
-                                        class="admin-btn admin-btn-primary" type="submit">Create product row</button>
+                                        class="admin-btn admin-btn-primary" id="product-submit-btn" type="submit">Create
+                                        product row</button>
                                 </div>
                             </form>
                         </div>
