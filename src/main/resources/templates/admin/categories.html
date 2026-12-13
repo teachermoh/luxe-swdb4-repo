@@ -37,11 +37,18 @@
                             <div class="category-card-icon"><i class="bi" th:classappend="${category.icon}"></i></div>
                             <h3 th:text="${category.name}"></h3>
                             <p th:text="${category.description}"></p>
-                            <div class="category-card-footer"><span class="admin-eyebrow">3 products</span><button
-                                    class="icon-btn category-edit" type="button"><i class="bi bi-pencil"></i></button>
+                            <div class="category-card-footer"><span class="admin-eyebrow" th:text="${category.products.size()}+' products'"></span><button
+                                    class="icon-btn category-edit" type="button" data-bs-toggle="modal"
+                                    data-bs-target="#category-modal" th:data-id="${category.id}"
+                                    th:data-name="${category.name}" th:data-slug="${category.slug}"
+                                    th:data-icon="${category.icon}" th:data-description="${category.description}"><i
+                                        class="bi bi-pencil"></i></button>
+                                    <a th:href="@{/category/delete/{id}(id=${category.id})}" class="icon-btn">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>   
                             </div>
                         </article>
-                         <!-- <article class="category-card">
+                        <!-- <article class="category-card">
                             <div class="category-card-icon"><i class="bi bi-journal-text"></i></div>
                             <h3>Stationery</h3>
                             <p>Good paper and better desk days</p>
@@ -61,7 +68,7 @@
                                         class="bi bi-pencil"></i></button>
                             </div>
                         </article> -->
-                         <!-- <article class="category-card">
+                        <!-- <article class="category-card">
                             <div class="category-card-icon"><i class="bi bi-headphones"></i></div>
                             <h3>Electronics</h3>
                             <p>Useful tech for focused moments</p>
@@ -86,12 +93,12 @@
             <div class="modal-content">
 
                 <div class="modal-header">
-                    <h2 class="modal-title">Add a new category</h2>
+                    <h2 class="modal-title" id="category-modal-title">Add a new category</h2>
                     <button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <form id="category-form" th:action="@{/category/save}" method="post">
-
+                    <input type="hidden" name="id">
                     <div class="modal-body">
 
                         <div class="admin-form-grid">
@@ -247,7 +254,7 @@
                             Cancel
                         </button>
 
-                        <button class="admin-btn admin-btn-primary" type="submit">
+                        <button class="admin-btn admin-btn-primary" id="category-submit-btn" type="submit">
                             Create category
                         </button>
 
