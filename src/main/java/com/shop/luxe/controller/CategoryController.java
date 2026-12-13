@@ -19,13 +19,9 @@ public class CategoryController {
     private CategoryRepository categoryRepository;
 
     @GetMapping("/categories")
-<<<<<<< HEAD
-    public String getCategories() {
-=======
     public String getCategories(Model model) {
         List<Category> cList = categoryRepository.findAll();// select * from category
         model.addAttribute("cList", cList);
->>>>>>> 0186828 (feat: complete edit and delete category)
         return "admin/categories";
     }
 

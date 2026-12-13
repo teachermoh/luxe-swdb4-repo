@@ -37,7 +37,7 @@
                             <div class="category-card-icon"><i class="bi" th:classappend="${category.icon}"></i></div>
                             <h3 th:text="${category.name}"></h3>
                             <p th:text="${category.description}"></p>
-                            <div class="category-card-footer"><span class="admin-eyebrow">3 products</span><button
+                            <div class="category-card-footer"><span class="admin-eyebrow" th:text="${category.products.size()}+' products'"></span><button
                                     class="icon-btn category-edit" type="button" data-bs-toggle="modal"
                                     data-bs-target="#category-modal" th:data-id="${category.id}"
                                     th:data-name="${category.name}" th:data-slug="${category.slug}"
