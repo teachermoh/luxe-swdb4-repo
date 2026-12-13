@@ -477,8 +477,12 @@ function initAdmin() {
   initSettings();
 }
 
+<<<<<<< HEAD
 document.addEventListener('DOMContentLoaded', initAdmin);
 
 
 
 
+=======
+document.addEventListener('DOMContentLoaded', initAdmin);
+>>>>>>> 0186828 (feat: complete edit and delete category)
