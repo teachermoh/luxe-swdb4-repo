@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our story — Luxe Shop</title>
+  <meta name="description" content="The Luxe Shop point of view: less noise, more good things.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div id="site-nav">
+    <div class="announcement-bar">Free delivery on orders over $100 <span>·</span> Your first order is 20% off with
+      <strong>WELCOME20</strong></div>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
+      <div class="container py-2"><a class="navbar-brand brand-mark" href="index.html" aria-label="Luxe Shop home"><span
+            class="brand-symbol">✦</span> Luxe</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+          data-bs-target="#mainNav" aria-controls="mainNav" aria-label="Toggle navigation"><span
+            class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto gap-lg-2">
+            <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link " href="products.html">Shop</a></li>
+            <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button"
+                data-bs-toggle="dropdown">Categories</a>
+              <ul class="dropdown-menu border-0 shadow-sm">
+                <li><a class="dropdown-item" href="products.html?category=Cosmetics">Cosmetics</a></li>
+                <li><a class="dropdown-item" href="products.html?category=Stationery">Stationery</a></li>
+                <li><a class="dropdown-item" href="products.html?category=Clothing">Clothing</a></li>
+                <li><a class="dropdown-item" href="products.html?category=Electronics">Electronics</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" href="about.html">Our story</a></li>
+            <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
+          </ul>
+          <div class="nav-actions d-flex align-items-center gap-2">
+            <form class="nav-search d-none d-xl-flex" action="products.html" method="get"><i
+                class="bi bi-search"></i><input name="search" type="search" aria-label="Search products"
+                placeholder="Search the edit…"></form><a href="cart.html" class="cart-link" aria-label="Shopping bag"><i
+                class="bi bi-bag"></i><span class="cart-label d-none d-md-inline">Bag</span><span
+                class="cart-count d-none" data-cart-count>0</span></a><a id="auth-signin" href="login.html"
+              class="nav-link auth-signin">Sign in</a>
+            <div id="auth-user" class="dropdown d-none"><a href="#"
+                class="nav-link dropdown-toggle d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown"
+                aria-expanded="false"><i class="bi bi-person-circle"></i><span data-user-name>Account</span></a>
+              <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm">
+                <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My profile</a></li>
+                <li><a class="dropdown-item" href="cart.html"><i class="bi bi-bag me-2"></i>My bag</a></li>
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+                <li><button type="button" class="dropdown-item" data-auth-action="logout"><i
+                      class="bi bi-box-arrow-right me-2"></i>Log out</button></li>
+              </ul>
+            </div><a class="btn btn-sm btn-dark rounded-pill px-3 d-none d-md-inline-flex" href="products.html">Shop
+              now</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">A little context</p>
+        <h1>Less noise.<br>More good things.</h1>
+        <p class="mt-4">Luxe is a small, optimistic edit of what makes an everyday feel more like yours.</p>
+      </div>
+    </section>
+    <section class="story-block">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6"><img class="story-image" src="assets/stationery-notes.jpg"
+              alt="Notebook and pens on a desk"></div>
+          <div class="col-lg-5 offset-lg-1">
+            <p class="eyebrow">Our point of view</p>
+            <h2 class="section-title">Good design should earn its place.</h2>
+            <p class="story-copy mt-4">We started Luxe because shopping had started to feel like sorting through noise.
+              Too many tabs. Too many almost-right things. We wanted a place with a point of view: products that are
+              useful, beautiful, and easy to live with.</p>
+            <p class="story-copy">So we look for the small details that change how something feels in your hand, on your
+              desk, or in your day. Then we bring the good ones together in one calm place.</p><a href="products.html"
+              class="btn btn-dark rounded-pill px-4 mt-3">Explore the edit <i class="bi bi-arrow-up-right ms-2"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="py-5 bg-light">
+      <div class="container py-lg-5">
+        <div class="row g-4">
+          <div class="col-md-4">
+            <p class="eyebrow">01</p>
+            <h3>Considered</h3>
+            <p class="text-muted">We choose fewer pieces and spend more time with each one.</p>
+          </div>
+          <div class="col-md-4">
+            <p class="eyebrow">02</p>
+            <h3>Warm, not precious</h3>
+            <p class="text-muted">The best things should feel good to use, not intimidating to own.</p>
+          </div>
+          <div class="col-md-4">
+            <p class="eyebrow">03</p>
+            <h3>Always evolving</h3>
+            <p class="text-muted">We keep the edit moving, so there is always something worth discovering.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div id="category-records" class="d-none">
+      <div data-category-record data-category-name="Cosmetics" data-category-icon="✦"
+        data-category-class="cat-cosmetics" data-category-copy="Premium beauty and skincare for daily rituals."
+        data-category-image="assets/cosmetics-cream.jpg"></div>
+      <div data-category-record data-category-name="Stationery" data-category-icon="✎"
+        data-category-class="cat-stationery" data-category-copy="Thoughtful tools for notes, plans, and ideas."
+        data-category-image="assets/stationery-journal.jpg"></div>
+      <div data-category-record data-category-name="Clothing" data-category-icon="◌" data-category-class="cat-clothing"
+        data-category-copy="Trendy, comfortable pieces with an easy point of view."
+        data-category-image="assets/clothing-rack.jpg"></div>
+      <div data-category-record data-category-name="Electronics" data-category-icon="⌁"
+        data-category-class="cat-electronics" data-category-copy="Useful technology with a quieter, better feel."
+        data-category-image="assets/electronics-headphones.jpg"></div>
+    </div>
+  </main>
+  <!-- Resue Footer -->
+  <div th:replace="fragments/footer::footer"></div>
+  <div th:replace="fragments/footer::footerToast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>

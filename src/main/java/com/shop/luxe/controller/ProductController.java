@@ -99,4 +99,10 @@ public class ProductController {
 
         return "redirect:/products";
     }
+
+    //view products by user
+    @GetMapping({"/shop","/products.html"})
+    public String viewShop(){
+        return "user/products";//user/products.html
+    }
 }
