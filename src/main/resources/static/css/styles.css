@@ -1301,3 +1301,136 @@ a:hover {
         grid-template-columns: 1fr;
     }
 }
+
+/* Cart row layout */
+.cart-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 85px 125px 85px 40px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Cart table header */
+.cart-table-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 85px 125px 85px 40px;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Quantity control */
+.quantity-control.compact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 125px;
+    height: 42px;
+    padding: 4px;
+    border: 1px solid #dedede;
+    border-radius: 30px;
+    background: #fff;
+}
+
+/* Plus and minus buttons */
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    color: #222;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.qty-btn:hover {
+    background: #222;
+    color: #fff;
+}
+
+/* Quantity input */
+.qty-input {
+    width: 35px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-shadow: none !important;
+    background: transparent;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #222;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Delete button */
+.cart-delete-btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f5eaea;
+    border-radius: 50%;
+    background: #fff;
+    color: #0e0b0b;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cart-delete-btn:hover {
+    background: #fff0f0;
+    /* border-color: #dc3545; */
+    color: #dc3545;
+}
+
+/* Shipping method */
+.shipping-method {
+    width: 100%;
+    margin: 35px auto 0;
+    text-align: center;
+}
+
+.shipping-method h2 {
+    margin-bottom: 18px;
+}
+
+.shipping-options {
+    width: fit-content;
+    margin: 0 auto;
+}
+
+.shipping-option {
+    display: grid;
+    grid-template-columns: 18px 26px auto;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 8px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.shipping-option input {
+    margin: 0;
+    accent-color: #222;
+}
+
+.ship-icon {
+    width: 26px;
+    text-align: center;
+}

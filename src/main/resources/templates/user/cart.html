@@ -4,234 +4,288 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your bag — Luxe Shop</title>
+  <title>Luxe Shop — Everyday discovery</title>
+  <meta name="description"
+    content="Luxe Shop is a considered edit of cosmetics, stationery, clothing, and electronics.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="./css/styles.css">
 </head>
 
 <body>
-  <div id="site-nav">
-    <div class="announcement-bar">Free delivery on orders over $100 <span>·</span> Your first order is 20% off with
-      <strong>WELCOME20</strong></div>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
-      <div class="container py-2"><a class="navbar-brand brand-mark" href="index.html" aria-label="Luxe Shop home"><span
-            class="brand-symbol">✦</span> Luxe</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-          data-bs-target="#mainNav" aria-controls="mainNav" aria-label="Toggle navigation"><span
-            class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse" id="mainNav">
-          <ul class="navbar-nav mx-auto gap-lg-2">
-            <li class="nav-item"><a class="nav-link " href="index.html">Home</a></li>
-            <li class="nav-item"><a class="nav-link " href="products.html">Shop</a></li>
-            <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button"
-                data-bs-toggle="dropdown">Categories</a>
-              <ul class="dropdown-menu border-0 shadow-sm">
-                <li><a class="dropdown-item" href="products.html?category=Cosmetics">Cosmetics</a></li>
-                <li><a class="dropdown-item" href="products.html?category=Stationery">Stationery</a></li>
-                <li><a class="dropdown-item" href="products.html?category=Clothing">Clothing</a></li>
-                <li><a class="dropdown-item" href="products.html?category=Electronics">Electronics</a></li>
-              </ul>
-            </li>
-            <li class="nav-item"><a class="nav-link " href="about.html">Our story</a></li>
-            <li class="nav-item"><a class="nav-link " href="contact.html">Contact</a></li>
-          </ul>
-          <div class="nav-actions d-flex align-items-center gap-2">
-            <form class="nav-search d-none d-xl-flex" action="products.html" method="get"><i
-                class="bi bi-search"></i><input name="search" type="search" aria-label="Search products"
-                placeholder="Search the edit…"></form><a href="cart.html" class="cart-link" aria-label="Shopping bag"><i
-                class="bi bi-bag"></i><span class="cart-label d-none d-md-inline">Bag</span><span
-                class="cart-count d-none" data-cart-count>0</span></a><a id="auth-signin" href="login.html"
-              class="nav-link auth-signin">Sign in</a>
-            <div id="auth-user" class="dropdown d-none"><a href="#"
-                class="nav-link dropdown-toggle d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown"
-                aria-expanded="false"><i class="bi bi-person-circle"></i><span data-user-name>Account</span></a>
-              <ul class="dropdown-menu dropdown-menu-end border-0 shadow-sm">
-                <li><a class="dropdown-item" href="profile.html"><i class="bi bi-person me-2"></i>My profile</a></li>
-                <li><a class="dropdown-item" href="cart.html"><i class="bi bi-bag me-2"></i>My bag</a></li>
-                <li>
-                  <hr class="dropdown-divider">
-                </li>
-                <li><button type="button" class="dropdown-item" data-auth-action="logout"><i
-                      class="bi bi-box-arrow-right me-2"></i>Log out</button></li>
-              </ul>
-            </div><a class="btn btn-sm btn-dark rounded-pill px-3 d-none d-md-inline-flex" href="products.html">Shop
-              now</a>
-          </div>
-        </div>
-      </div>
-    </nav>
-  </div>
+  <!-- Reuse header -->
+  <div th:replace="fragments/header::header"></div>
+
   <main>
+
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Almost yours</p>
         <h1>Your bag</h1>
-        <p class="mt-4">Review the pieces you’ve chosen, then make them officially yours.</p>
+        <p class="mt-4">
+          Review the pieces you’ve chosen, then make them officially yours.
+        </p>
       </div>
     </section>
-    <section class="container py-5">
-      <div id="cart-empty" class="d-none empty-results">
+    <!-- th:classappend="${session.cartCount==0} ? '' : 'd-none'" -->
+    <!-- th:if="${session.cartCount==0}" -->
+    <!-- Empty Cart -->
+    <section th:if="${session.cartCount<=0}" class="container py-5">
+      <div id="cart-empty" class="empty-results">
         <div class="empty-icon"><i class="bi bi-bag"></i></div>
         <h3>Your bag is waiting.</h3>
         <p>There’s plenty of room for something good.</p><a class="btn btn-dark rounded-pill px-4"
           href="products.html">Start exploring <i class="bi bi-arrow-up-right ms-2"></i></a>
       </div>
+    </section>
+    <!-- th:classappend="${session.cartCount>0} ? '' : 'd-none'" -->
+    <!--  th:unless="${session.cartCount>=0}" -->
+    <!-- Product Cart -->
+    <section th:if="${session.cartCount>0}" class="container py-5">
+      <!-- Cart Content -->
       <div id="cart-content" class="row g-5 cart-layout">
+
         <div class="col-lg-8">
-          <div class="cart-table-head"><span>Piece</span><span>Price</span><span>Quantity</span><span>Total</span></div>
-          <div id="cart-rows"></div><template id="cart-row-template">
-            <div class="cart-row">
-              <div class="cart-product"><a data-cart-link><img data-cart-image></a>
+
+          <div class="cart-table-head">
+            <span>Piece</span>
+            <span>Price</span>
+            <span>Quantity</span>
+            <span>Total</span>
+            <span></span>
+          </div>
+
+          <div id="cart-rows">
+
+
+            <!-- Sample Product 2 -->
+            <!--  th:each="cartItem,iter : ${session.cart}" -->
+            <div th:each="cartItem, iter:${session.cart}" class="cart-row">
+
+              <div class="cart-product">
+                <!-- th:href="@{/product(id=cartItem.product.id)}" -->
+                <a th:href="@{/product(id=cartItem.product.id)}">
+                  <!-- th:src="@{/uploads/products/{id}/{img}(id=${cartItem.product.id}, img=${cartItem.product.image})}"
+                    th:alt="${cartItem.product.name}" -->
+                  <img th:src="@{/uploads/products/{id}/{img}(id=${cartItem.product.id},img=${cartItem.product.image})}"
+                    th:alt="${cartItem.product.name}">
+                </a>
+
                 <div>
-                  <p class="eyebrow" data-cart-category></p>
-                  <h3><a data-cart-link-title></a></h3>
-                  <p class="cart-variant" data-cart-variant></p><button class="text-button"
-                    data-cart-action="remove">Remove</button>
+                  <!--  th:text="${cartItem.product.category.name}" -->
+                  <p class="eyebrow" th:text="${cartItem.product.category.name}">Stationery</p>
+
+                  <h3>
+                    <!-- th:href="@{/product(id=cartItem.product.id)}" th:text="${cartItem.product.name}" -->
+                    <a th:href="@{/product(id=cartItem.product.id)}" th:text="${cartItem.product.name}">
+                      Product Name
+                    </a>
+                  </h3>
+
+                  <!-- th:text="${cartItem.product.sku}" -->
+                  <p class="cart-variant" th:text="${cartItem.product.sku}">
+                    SKU
+                  </p>
+
+                  <button type="button" class="text-button" th:onclick="'removeItem(' + ${iter.index} + ')'">
+                    Remove
+                  </button>
                 </div>
               </div>
-              <div class="cart-unit-price" data-cart-unit-price></div>
-              <div class="quantity-control compact"><button data-cart-action="decrease">−</button><span
-                  data-cart-quantity></span><button data-cart-action="increase">+</button></div>
-              <div class="cart-line-total" data-cart-line-total></div>
+
+              <!-- th:text="${cartItem.product.price}" -->
+              <div class="cart-unit-price" th:text="${cartItem.product.price}">
+                $23.4
+              </div>
+
+              <div class="quantity-control compact">
+                <button type="button" class="qty-btn" th:onclick="'updateQty(' + ${iter.index} + ', -1)'">
+                  <i class="bi bi-dash"></i>
+                </button>
+
+                <!-- th:value="${cartItem.quantity}" th:max="${cartItem.product.currentStock}" th:attr="data-max=${cartItem.product.currentStock}"-->
+                <input type="number" class="form-control qty-input" min="1" th:value="${cartItem.quantity}"
+                  th:max="${cartItem.product.currentStock}" th:onchange="'setQty(' + ${iter.index} + ', this.value)'">
+
+                <button type="button" class="qty-btn" th:onclick="'updateQty(' + ${iter.index} + ', 1)'">
+                  <i class="bi bi-plus"></i>
+                </button>
+              </div>
+
+              <!--  th:text="${cartItem.subTotal}" -->
+              <div class="cart-line-total" th:text="${cartItem.subTotal}">
+                $32.00
+              </div>
+
+
+              <!-- DELETE BUTTON -->
+              <button class="cart-delete-btn" th:onclick="'removeItem(' + ${iter.index} + ')'">
+                <i class="bi bi-trash3"></i>
+              </button>
+
+
+
             </div>
-          </template>
-        </div>
-        <div class="col-lg-4">
-          <div class="summary-card">
-            <h2>Order summary</h2>
-            <div id="cart-summary">
-              <div class="summary-line"><span>Subtotal</span><strong data-summary-subtotal></strong></div>
-              <div class="summary-line discount-line d-none" data-summary-discount-row><span>WELCOME20</span><strong
-                  data-summary-discount></strong></div>
-              <div class="summary-line"><span>Shipping</span><strong data-summary-shipping></strong></div>
-              <div class="summary-line"><span>Estimated tax</span><strong data-summary-tax></strong></div>
-              <div class="summary-total"><span>Total</span><strong data-summary-total></strong></div>
-            </div><a href="checkout.html" class="btn btn-dark rounded-pill w-100 py-3 mt-3">Continue to checkout <i
-                class="bi bi-arrow-up-right ms-2"></i></a>
-            <p class="text-center text-muted small mt-3 mb-0"><i class="bi bi-lock me-1"></i> Secure checkout</p>
+
+          </div>
+
+          <!-- SHIPPING METHOD -->
+          <div class="shipping-method">
+            <h2>Shipping Method</h2>
+
+            <div class="shipping-options">
+
+              <label class="shipping-option">
+                <!--  th:checked="${session.shipId==1}" -->
+                <input type="radio" name="ship" value="1" onchange="selectShip(this.value)"
+                  th:checked="${session.shipId==1}">
+                <span class="ship-icon">🚚</span>
+                <span>Standard Delivery (3–5 days)</span>
+              </label>
+
+              <label class="shipping-option">
+                <!--  th:checked="${session.shipId==2}" -->
+                <input type="radio" name="ship" value="2" onchange="selectShip(this.value)"
+                  th:checked="${session.shipId==2}">
+                <span class="ship-icon">⚡</span>
+                <span>Express Delivery (1–2 days)</span>
+              </label>
+
+              <label class="shipping-option">
+                <!--  th:checked="${session.shipId==3}" -->
+                <input type="radio" name="ship" value="3" onchange="selectShip(this.value)"
+                  th:checked="${session.shipId==3}">
+                <span class="ship-icon">🏬</span>
+                <span>Store Pickup</span>
+              </label>
+
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <!-- <div id="product-records" class="d-none">
-      <div data-product-record data-product-id="lumina-serum" data-product-name="Lumina Vitamin C Serum"
-        data-product-category="Cosmetics" data-product-price="32" data-product-old-price="40"
-        data-product-badge="Bestseller" data-product-rating="4.9" data-product-reviews="128"
-        data-product-image="assets/cosmetics-cream.jpg"
-        data-product-description="A brightening daily serum with vitamin C, niacinamide, and aloe to leave skin visibly fresh and luminous."
-        data-product-colors="Sunlit|Rose" data-product-sizes=""></div>
-      <div data-product-record data-product-id="rosewood-palette" data-product-name="Rosewood Edit Palette"
-        data-product-category="Cosmetics" data-product-price="28" data-product-old-price="35" data-product-badge="New"
-        data-product-rating="4.8" data-product-reviews="76" data-product-image="assets/cosmetics-palette.jpg"
-        data-product-description="Sixteen warm, blendable shades for an understated day look or an after-dark statement."
-        data-product-colors="Rosewood" data-product-sizes=""></div>
-      <div data-product-record data-product-id="aloe-reset" data-product-name="Aloe Reset Ritual"
-        data-product-category="Cosmetics" data-product-price="24" data-product-old-price="30"
-        data-product-badge="Limited" data-product-rating="4.7" data-product-reviews="54"
-        data-product-image="assets/cosmetics-green.jpg"
-        data-product-description="A gentle three-step ritual designed to calm, hydrate, and reset skin after long days."
-        data-product-colors="Botanical" data-product-sizes=""></div>
-      <div data-product-record data-product-id="studio-edit-journal" data-product-name="Studio Edit Journal"
-        data-product-category="Stationery" data-product-price="18" data-product-old-price="22"
-        data-product-badge="Bestseller" data-product-rating="4.9" data-product-reviews="212"
-        data-product-image="assets/stationery-journal.jpg"
-        data-product-description="A soft-cover journal with 192 cream pages, a lay-flat spine, and room for big ideas."
-        data-product-colors="Ink|Clay" data-product-sizes=""></div>
-      <div data-product-record data-product-id="trace-fountain-pen" data-product-name="Trace Fountain Pen"
-        data-product-category="Stationery" data-product-price="26" data-product-old-price="30" data-product-badge="New"
-        data-product-rating="4.8" data-product-reviews="92" data-product-image="assets/stationery-pen.jpg"
-        data-product-description="A balanced metal fountain pen with a fine nib and a quiet, satisfying glide across the page."
-        data-product-colors="Midnight|Silver" data-product-sizes=""></div>
-      <div data-product-record data-product-id="desk-notes-set" data-product-name="Desk Notes Set"
-        data-product-category="Stationery" data-product-price="14" data-product-old-price="18" data-product-badge=""
-        data-product-rating="4.6" data-product-reviews="63" data-product-image="assets/stationery-notes.jpg"
-        data-product-description="A considered set of graph, lined, and blank memo cards for desks that stay in motion."
-        data-product-colors="Paper" data-product-sizes=""></div>
-      <div data-product-record data-product-id="everyday-knit" data-product-name="Everyday Knit Crew"
-        data-product-category="Clothing" data-product-price="56" data-product-old-price="70"
-        data-product-badge="Bestseller" data-product-rating="4.9" data-product-reviews="148"
-        data-product-image="assets/clothing-rack.jpg"
-        data-product-description="A relaxed mid-weight knit cut for easy layering from first coffee to late dinner."
-        data-product-colors="Oat|Ink|Berry" data-product-sizes="XS|S|M|L|XL"></div>
-      <div data-product-record data-product-id="soft-form-shirt" data-product-name="Soft Form Shirt"
-        data-product-category="Clothing" data-product-price="64" data-product-old-price="80" data-product-badge="New"
-        data-product-rating="4.7" data-product-reviews="84" data-product-image="assets/clothing-rack.jpg"
-        data-product-description="A clean, fluid shirt with a soft collar and a little extra room through the body."
-        data-product-colors="Cloud|Olive" data-product-sizes="XS|S|M|L"></div>
-      <div data-product-record data-product-id="studio-trench" data-product-name="Studio Trench"
-        data-product-category="Clothing" data-product-price="128" data-product-old-price="160"
-        data-product-badge="Limited" data-product-rating="4.8" data-product-reviews="39"
-        data-product-image="assets/clothing-rack.jpg"
-        data-product-description="An architectural everyday layer with a crisp silhouette and thoughtful, hidden pockets."
-        data-product-colors="Sand|Black" data-product-sizes="S|M|L"></div>
-      <div data-product-record data-product-id="aura-headphones" data-product-name="Aura Noise-Canceling Headphones"
-        data-product-category="Electronics" data-product-price="149" data-product-old-price="189"
-        data-product-badge="Bestseller" data-product-rating="4.9" data-product-reviews="318"
-        data-product-image="assets/electronics-headphones.jpg"
-        data-product-description="Immersive sound, adaptive noise control, and 36 hours of calm in a considered matte shell."
-        data-product-colors="Cloud|Charcoal" data-product-sizes=""></div>
-      <div data-product-record data-product-id="orbit-mini-speaker" data-product-name="Orbit Mini Speaker"
-        data-product-category="Electronics" data-product-price="79" data-product-old-price="99" data-product-badge="New"
-        data-product-rating="4.7" data-product-reviews="101" data-product-image="assets/electronics-headphones.jpg"
-        data-product-description="Small enough for a shelf, expressive enough for the room, with warm wireless sound."
-        data-product-colors="Ivory|Cobalt" data-product-sizes=""></div>
-      <div data-product-record data-product-id="arc-tech-pouch" data-product-name="Arc Tech Pouch"
-        data-product-category="Electronics" data-product-price="34" data-product-old-price="42" data-product-badge=""
-        data-product-rating="4.6" data-product-reviews="57" data-product-image="assets/electronics-headphones.jpg"
-        data-product-description="A structured pouch for cables, chargers, and the everyday things that keep your setup moving."
-        data-product-colors="Black|Stone" data-product-sizes=""></div>
-    </div> -->
-    <div id="product-records" class="d-none">
-      <div th:each="product : ${pList}" data-product-record th:attr="
-             data-product-id=${product.id},
-             data-product-name=${product.name},
-             data-product-sku=${product.sku},
-             data-product-description=${product.description},
-             data-product-price=${product.price},
-             data-product-opening-stock=${product.openingStock},
-             data-product-current-stock=${product.currentStock},
-             data-product-image=${product.image},
-             data-product-status=${product.status},
-             data-product-category=${product.category != null ? product.category.name : ''}">
-      </div>
-    </div>
-    <!-- <div id="sample-cart-data" class="d-none">
-      <div data-sample-cart data-product-id="lumina-serum" data-quantity="1" data-size="One size" data-color="Sunlit">
-      </div>
-      <div data-sample-cart data-product-id="studio-edit-journal" data-quantity="2" data-size="One size"
-        data-color="Ink"></div>
-    </div> -->
-    <!-- <div id="category-records" class="d-none">
-      <div data-category-record data-category-name="Cosmetics" data-category-icon="✦"
-        data-category-class="cat-cosmetics" data-category-copy="Premium beauty and skincare for daily rituals."
-        data-category-image="assets/cosmetics-cream.jpg"></div>
-      <div data-category-record data-category-name="Stationery" data-category-icon="✎"
-        data-category-class="cat-stationery" data-category-copy="Thoughtful tools for notes, plans, and ideas."
-        data-category-image="assets/stationery-journal.jpg"></div>
-      <div data-category-record data-category-name="Clothing" data-category-icon="◌" data-category-class="cat-clothing"
-        data-category-copy="Trendy, comfortable pieces with an easy point of view."
-        data-category-image="assets/clothing-rack.jpg"></div>
-      <div data-category-record data-category-name="Electronics" data-category-icon="⌁"
-        data-category-class="cat-electronics" data-category-copy="Useful technology with a quieter, better feel."
-        data-category-image="assets/electronics-headphones.jpg"></div>
-    </div> -->
-    <div id="category-records" class="d-none">
-      <div th:each="category : ${cList}" data-category-record th:attr="
-             data-category-id=${category.id},
-             data-category-name=${category.name},
-             data-category-icon=${category.icon},
-             data-category-slug=${category.slug},
-             data-category-description=${category.description}">
-      </div>
-    </div>
-  </main>
-  
-  <!-- Resue Footer -->
-  <div th:replace="fragments/footer::footer"></div>
-  <div th:replace="fragments/footer::footerToast"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="app.js"></script>
 
+        <!-- Order Summary -->
+        <div class="col-lg-4">
+
+          <div class="summary-card">
+
+            <h2>Order summary</h2>
+
+            <div id="cart-summary">
+
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <!-- th:text="${session.cartValue}+' MMK'" -->
+                <strong th:text="${session.cartValue}+ ' MMK'">$32.0</strong>
+              </div>
+
+              <div class="summary-line discount-line">
+                <span>DISCOUNT</span>
+                <strong>−0 MMK</strong>
+              </div>
+
+              <div class="summary-line">
+                <span>Shipping</span>
+                <!-- th:text="${session.shipPrice?:0}+' MMK'" -->
+                <strong th:text="${session.shipPrice?:0}+' MMK'">$8.00</strong>
+              </div>
+
+              <div class="summary-line">
+                <span>Estimated Tax (5%)</span>
+                <!-- th:text="${session.tax?:0}+' MMK'" -->
+                <strong th:text="${session.tax?:0} + ' MMK'">$4.35</strong>
+              </div>
+
+              <div class="summary-total">
+                <span>Total</span>
+                <!-- th:text="${(session.total ?: 0) + (session.shipPrice ?: 0)}"  -->
+                <strong th:text="${(session.total?:0)+(session.shipPrice?:0)}">$66.75</strong>
+              </div>
+
+            </div>
+
+            <a href="checkout.html" class="btn btn-dark rounded-pill w-100 py-3 mt-3">
+              Continue to checkout
+              <i class="bi bi-arrow-up-right ms-2"></i>
+            </a>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+              <i class="bi bi-lock me-1"></i>
+              Secure checkout
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Replace this with your existing footer if needed -->
+  <div th:replace="fragments/footer::footer"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function updateQty(index, change) {
+
+      const input = document.querySelectorAll('.qty-input')[index];
+
+      const currentQty = Number(input.value);
+      const maxStock = Number(input.dataset.max);
+
+      const newQty = currentQty + change;
+
+      if (newQty < 1 || newQty > maxStock) {
+        return;
+      }
+
+      fetch(`/cart/update?index=${index}&change=${change}`, {
+        method: 'POST'
+      }).then(() => location.reload());
+    }
+
+
+    function setQty(index, qty) {
+
+      const input = document.querySelectorAll('.qty-input')[index];
+
+      const maxStock = Number(input.dataset.max);
+
+      qty = Number(qty);
+
+      if (!Number.isInteger(qty) || qty < 1) {
+        input.value = 1;
+        return;
+      }
+
+      if (qty > maxStock) {
+        input.value = maxStock;
+        qty = maxStock;
+      }
+
+      fetch(`/cart/set?index=${index}&qty=${qty}`, {
+        method: 'POST'
+      }).then(() => location.reload());
+    }
+
+    function removeItem(index) {
+      fetch(`/cart/remove?index=` + index, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded'
+        }
+      }).then(() => location.reload());
+    }
+
+    function selectShip(id) {
+      fetch(`/cart/ship?id=` + id, {
+        method: 'POST'
+      }).then(() => location.reload());
+    }
+  </script>
 </body>
 
 </html>

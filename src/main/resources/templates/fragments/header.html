@@ -2,9 +2,9 @@
      <div class="announcement-bar">Free delivery on orders over $100 <span>·</span> Your first order is 20% off with
          <strong>WELCOME20</strong></div>
      <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top border-bottom">
-         <div class="container py-2"><a class="navbar-brand brand-mark" th:href="@{/}"
-                 aria-label="Luxe Shop home"><span class="brand-symbol">✦</span> Luxe</a><button class="navbar-toggler"
-                 type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav"
+         <div class="container py-2"><a class="navbar-brand brand-mark" th:href="@{/}" aria-label="Luxe Shop home"><span
+                     class="brand-symbol">✦</span> Luxe</a><button class="navbar-toggler" type="button"
+                 data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav"
                  aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
              <div class="collapse navbar-collapse" id="mainNav">
                  <ul class="navbar-nav mx-auto gap-lg-2">
@@ -13,7 +13,9 @@
                      <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button"
                              data-bs-toggle="dropdown">Categories</a>
                          <ul class="dropdown-menu border-0 shadow-sm">
-                             <li th:each="category:${cList}"><a class="dropdown-item" th:href="@{/products.html(category=${category.name})}" th:text="${category.name}"></a></li>
+                             <li th:each="category:${cList}"><a class="dropdown-item"
+                                     th:href="@{/products.html(category=${category.name})}"
+                                     th:text="${category.name}"></a></li>
                          </ul>
                      </li>
                      <li class="nav-item"><a class="nav-link " href="about.html">Our story</a></li>
@@ -24,9 +26,9 @@
                              class="bi bi-search"></i><input name="search" type="search" aria-label="Search products"
                              placeholder="Search the edit…"></form><a href="cart.html" class="cart-link"
                          aria-label="Shopping bag"><i class="bi bi-bag"></i><span
-                             class="cart-label d-none d-md-inline">Bag</span><span class="cart-count d-none"
-                             data-cart-count>0</span></a><a id="auth-signin" href="login.html"
-                         class="nav-link auth-signin">Sign in</a>
+                             class="cart-label d-none d-md-inline">Bag</span>
+                         <span th:if="${session.cartCount > 0}" th:text="${session.cartCount}" class="cart-count"></span>
+                     </a><a id="auth-signin" href="login.html" class="nav-link auth-signin">Sign in</a>
                      <div id="auth-user" class="dropdown d-none"><a href="#"
                              class="nav-link dropdown-toggle d-flex align-items-center gap-2" role="button"
                              data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle"></i><span

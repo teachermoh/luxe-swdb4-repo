@@ -9,6 +9,7 @@ import java.nio.file.StandardCopyOption;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -104,5 +105,12 @@ public class ProductController {
     @GetMapping({"/shop","/products.html"})
     public String viewShop(){
         return "user/products";//user/products.html
+    }
+
+    @GetMapping({"/product","/product.html"})
+    public  String viewSingleProduct(@RequestParam Integer id, Model model){
+        Product product=productRepository.findById(id).orElse(null);
+        model.addAttribute("product", product);
+        return "user/product";
     }
 }

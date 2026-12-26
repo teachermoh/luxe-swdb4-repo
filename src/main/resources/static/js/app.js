@@ -62,7 +62,7 @@ function productCard(product) {
   const fragment = cloneTemplate('product-card-template');
   if (!fragment) return null;
   const card = fragment.querySelector('.product-card');
-  const link = `product.html?id=${encodeURIComponent(product.id)}`;
+  const link = `/product.html?id=${encodeURIComponent(product.id)}`;
   fragment.querySelectorAll('[data-card-link]').forEach((element) => element.href = link);
   // setText(fragment, '[data-card-category]', `${getCategory(product.category).icon} ${product.category}`);
   const categoryElement = fragment.querySelector('[data-card-category]');
@@ -159,7 +159,34 @@ function addToCart(id, quantity = 1, options = {}) {
 
   saveCart(cart);
   showToast(`${product.name} added to your bag.`, 'dark');
+  window.location.href = `/product.html?id=${encodeURIComponent(product.id)}`;
 }
+// async function addToCart(id, quantity = 1, options = {}) {
+
+//     try {
+//         const response = await fetch(
+//             `/cart/add/${id}?quantity=${quantity}`,
+//             {
+//                 method: 'POST'
+//             }
+//         );
+
+//         if (response.redirected) {
+//             window.location.href = response.url;
+//             return;
+//         }
+
+//         if (!response.ok) {
+//             throw new Error('Failed to add product to cart.');
+//         }
+
+//         showToast('Product added to your bag.', 'dark');
+
+//     } catch (error) {
+//         console.error(error);
+//         showToast('Unable to add product to cart.', 'warning');
+//     }
+// }
 
 function initHome() {
   renderProductGrid(getProducts().slice(0, 4), 'home-product-grid');
@@ -220,50 +247,61 @@ function initProductDetail() {
   // let quantity = 1; const selections = { color: product.colors[0] || 'Original', size: product.sizes[0] || 'One size' };
   // root.querySelectorAll('.option-chip').forEach((button) => button.addEventListener('click', () => { root.querySelectorAll(`[data-option="${button.dataset.option}"]`).forEach((item) => item.classList.remove('selected')); button.classList.add('selected'); selections[button.dataset.option] = button.dataset.value; }));
   // root.querySelector('[data-detail-quantity="minus"]').addEventListener('click', () => { quantity = Math.max(1, quantity - 1); setText(root, '#detail-quantity', quantity); }); root.querySelector('[data-detail-quantity="plus"]').addEventListener('click', () => { quantity += 1; setText(root, '#detail-quantity', quantity); }); root.querySelector('#detail-add').addEventListener('click', () => addToCart(product.id, quantity, selections));
-  const maxStock = Math.max(0, Number(product.currentStock || 0));
-  let quantity = maxStock > 0 ? 1 : 0;
+const quantityDisplay = root.querySelector('#detail-quantity');
+const quantityInput = root.querySelector('#detail-qty');
 
-  setText(root, '#detail-stock', maxStock);
-  setText(root, '#detail-quantity', quantity);
+const maxStock = Math.max(0, Number(product.currentStock || 0));
+let quantity = maxStock > 0 ? 1 : 0;
 
-  const minusButton = root.querySelector(
+setText(root, '#detail-stock', maxStock);
+
+function updateQuantity() {
+    quantityDisplay.textContent = quantity;
+    quantityInput.value = quantity;
+}
+
+updateQuantity();
+
+const minusButton = root.querySelector(
     '[data-detail-quantity="minus"]'
-  );
+);
 
-  const plusButton = root.querySelector(
+const plusButton = root.querySelector(
     '[data-detail-quantity="plus"]'
-  );
+);
 
-  const addButton = root.querySelector('#detail-add');
+const addButton = root.querySelector('#detail-add');
+const addForm = root.querySelector('.purchase-row');
 
-  if (maxStock === 0) {
+if (maxStock === 0) {
     addButton.disabled = true;
     addButton.textContent = 'Out of stock';
-  }
+}
 
-  minusButton.addEventListener('click', () => {
+minusButton.addEventListener('click', () => {
     quantity = Math.max(1, quantity - 1);
-    setText(root, '#detail-quantity', quantity);
-  });
+    updateQuantity();
+});
 
-  plusButton.addEventListener('click', () => {
+plusButton.addEventListener('click', () => {
     if (quantity >= maxStock) {
-      showToast(`Only ${maxStock} item(s) available.`, 'warning');
-      return;
+        showToast(`Only ${maxStock} item(s) available.`, 'warning');
+        return;
     }
 
-    quantity += 1;
-    setText(root, '#detail-quantity', quantity);
-  });
+    quantity++;
+    updateQuantity();
+});
 
-  addButton.addEventListener('click', () => {
+addForm.addEventListener('submit', (event) => {
     if (maxStock === 0) {
-      showToast('This product is out of stock.', 'warning');
-      return;
+        event.preventDefault();
+        showToast('This product is out of stock.', 'warning');
+        return;
     }
 
-    addToCart(product.id, quantity, selections);
-  });
+    updateQuantity();
+});
   renderProductGrid(getProducts().filter((item) => item.category === product.category && item.id !== product.id).slice(0, 3), 'related-product-grid');
 }
 
@@ -330,7 +368,7 @@ function initCheckout() {
 function initSuccess() { const root = document.getElementById('order-success'); if (!root) return; let order = null; try { order = JSON.parse(localStorage.getItem(LAST_ORDER_KEY)); } catch { } const template = document.getElementById(order ? 'success-template' : 'no-order-template'); if (!template) return; const fragment = template.content.cloneNode(true); if (order) { setText(fragment, '[data-success-order]', `Order placed · ${order.orderNumber}`); setText(fragment, '[data-success-name]', `Good choice, ${order.firstName || 'there'}.`); setText(fragment, '[data-success-email]', order.email); setText(fragment, '[data-success-total]', formatMoney(order.total)); setText(fragment, '[data-success-items]', order.itemCount); setText(fragment, '[data-success-delivery]', order.shipping ? '2–3 days' : 'Free delivery'); } root.replaceChildren(fragment); }
 function initContact() { document.getElementById('contact-form')?.addEventListener('submit', (event) => { event.preventDefault(); const form = event.currentTarget; if (!form.checkValidity()) { form.classList.add('was-validated'); return; } form.reset(); showToast('Message received. We’ll be in touch soon.', 'success'); }); }
 function bindGlobalEvents() { document.addEventListener('click', (event) => { const authButton = event.target.closest('[data-auth-action="logout"]'); if (authButton) { logout(); return; } const addButton = event.target.closest('[data-add-product]'); if (addButton) addToCart(addButton.dataset.addProduct); const cartButton = event.target.closest('[data-cart-action]'); if (!cartButton) return; const row = cartButton.closest('.cart-row'); if (cartButton.dataset.cartAction === 'remove') { saveCart(getCart().filter((item) => !(item.id === row.dataset.cartId && item.size === row.dataset.cartSize && item.color === row.dataset.cartColor))); initCart(); } if (cartButton.dataset.cartAction === 'increase') updateCartItem(row, 1); if (cartButton.dataset.cartAction === 'decrease') updateCartItem(row, -1); }); document.getElementById('newsletter-form')?.addEventListener('submit', (event) => { event.preventDefault(); event.currentTarget.reset(); showToast('You’re on the list. Welcome to the edit.', 'success'); }); }
-function init() { document.querySelectorAll('#year').forEach((element) => element.textContent = new Date().getFullYear()); updateCartCount(); updateAuthNav(); bindGlobalEvents(); initHome(); initProducts(); initProductDetail(); initCart(); initCheckout(); initSuccess(); initContact(); initLogin(); initRegister(); initProfile(); }
+function init() { document.querySelectorAll('#year').forEach((element) => element.textContent = new Date().getFullYear()); localStorage.removeItem(CART_KEY);updateCartCount(); updateAuthNav(); bindGlobalEvents(); initHome(); initProducts(); initProductDetail(); initCart(); initCheckout(); initSuccess(); initContact(); initLogin(); initRegister(); initProfile(); }
 document.addEventListener('DOMContentLoaded', init);
 
 const USERS_KEY = 'luxeUsers';
